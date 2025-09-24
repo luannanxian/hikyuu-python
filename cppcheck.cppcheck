@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="1">
+    <builddir>cppcheck-cppcheck-build-dir</builddir>
+    <analyze-all-vs-configs>false</analyze-all-vs-configs>
+    <check-headers>true</check-headers>
+    <check-unused-templates>false</check-unused-templates>
+    <max-ctu-depth>10</max-ctu-depth>
+    <max-template-recursion>1000</max-template-recursion>
+    <defines>
+        <define name="BOOST_SERIALIZATION_ASSUME_ABSTRACT"/>
+        <define name="TABLE_BIND6"/>
+        <define name="TABLE_BIND3"/>
+        <define name="TABLE_BIND4"/>
+        <define name="HKU_ENABLE_INI_PARSER=1"/>
+        <define name="HKU_SUPPORT_DATETIME=1"/>
+        <define name="HKU_ENABLE_HTTP_CLIENT=1"/>
+    </defines>
+    <undefines>
+        <undefine>int64_t</undefine>
+        <undefine>int32_t</undefine>
+        <undefine>uint64_t</undefine>
+        <undefine>uint32_t</undefine>
+        <undefine>uint8_t</undefine>
+        <undefine>int8_t</undefine>
+    </undefines>
+    <paths>
+        <dir name="hikyuu_cpp/hikyuu"/>
+        <dir name="hikyuu_cpp/hikyuu_server"/>
+        <dir name="../hku_plugin/plugin_extind/src"/>
+        <dir name="../hku_plugin/plugin_backtest/src"/>
+        <dir name="../hku_plugin/lic"/>
+        <dir name="../hku_plugin/plugin_dataserver/src"/>
+        <dir name="../hku_plugin/plugin_device/src"/>
+        <dir name="../hku_plugin/plugin_import2hdf5/src"/>
+        <dir name="../hku_plugin/plugin_hkuextra/src"/>
+        <dir name="../hku_plugin/plugin_clickhouse/src"/>
+        <dir name="../hku_plugin/plugin_tmreport/src"/>
+    </paths>
+    <libraries>
+        <library>boost</library>
+    </libraries>
+    <suppressions>
+        <suppression>unusedFunction</suppression>
+        <suppression>ConfigurationNotChecked</suppression>
+        <suppression>toomanyconfigs</suppression>
+        <suppression>unknownMacro</suppression>
+        <suppression>missingIncludeSystem</suppression>
+        <suppression>missingInclude</suppression>
+        <suppression>cstyleCast</suppression>
+        <suppression>shadowFunction</suppression>
+        <suppression>useStlAlgorithm</suppression>
+    </suppressions>
+</project>
